@@ -1,4 +1,96 @@
-Seamless Sleep
-Copyright (c) AquaLoco
+SEAMLESS SLEEP
+ALL RIGHTS RESERVED LICENSE
+Version 1.1
 
-All Rights Reserved.
+Copyright (c) 2026 AquaLoco.
+All rights reserved.
+
+This license covers the version of Seamless Sleep distributed with it, including
+its source code, binaries, artwork, textures, models, audio, branding, and
+documentation (the "Project"). The respective rights holders reserve all rights
+not expressly granted.
+
+1) PERMITTED USE
+
+  a) You may download, install, and run the unmodified mod for personal use,
+     including singleplayer. You may also run it on any public or private server.
+     You may change the mod's settings through its menus and configuration files.
+
+  b) You may include the unmodified mod in public or private modpacks by linking
+     to either official project page or by having the launcher download the
+     official file from Modrinth or CurseForge. This includes download references
+     in a Modrinth .mrpack and project and file IDs in a CurseForge manifest.json.
+     Do not bundle the JAR in a pack you distribute or host a separate copy.
+
+     https://modrinth.com/mod/seamless-sleep
+     https://www.curseforge.com/minecraft/mc-mods/seamless-sleep
+
+  c) This license does not limit rights granted under GitHub's Terms of Service,
+     including the right to view and fork a public repository on GitHub.
+     Creating a fork grants no additional permission to modify the Project,
+     publish changes, or distribute builds.
+
+2) RESTRICTIONS
+
+Except as permitted by Sections 1, 4, and 6, you need prior written permission
+from the relevant rights holders for any of the following.
+
+  a) Copying, redistributing, reuploading, mirroring, or repackaging any part of
+     the Project, including offering the JAR for direct download.
+
+  b) Creating, publishing, or distributing modified versions, ports, backports,
+     patches, unofficial builds, or other derivative works. This includes
+     publishing changes in a GitHub fork.
+
+  c) Using Project materials as input to an artificial intelligence (AI) tool
+     or agent to copy, recreate, rewrite, modify, or port the Project, in whole
+     or in part, or using those materials to train or fine-tune an AI model.
+
+  d) Extracting or reusing the Project's source code, artwork, textures, models,
+     audio, branding, or other assets in another project.
+
+  e) Claiming authorship of someone else's work or removing or altering copyright
+     notices, credits, or other ownership markings.
+
+  f) Using the Project's name, logo, or branding to promote another product or
+     imply endorsement or affiliation. You may truthfully identify the Project.
+
+These restrictions apply to both manual and automated work, including private
+modifications and AI-generated changes, even if you never publish the result.
+
+3) CONTRIBUTIONS
+
+You may report bugs and suggest features without asking for permission.
+Get written permission from AquaLoco before preparing or submitting a patch
+or pull request that changes the Project. Permission to contribute does not
+authorize a separate release.
+
+If you submit an authorized contribution, you grant AquaLoco a perpetual,
+worldwide, non-exclusive, royalty-free, irrevocable license to use, modify,
+relicense, and distribute your contribution as part of the Project without
+further permission, compensation, or attribution beyond what the law requires.
+
+4) ARTWORK AND THIRD-PARTY MATERIALS
+
+Zick407 created the artwork and pixel art for Seamless Sleep. This license
+does not transfer ownership of the artwork or grant permission to reuse it
+outside the Project.
+
+Third-party materials remain subject to their own licenses and terms.
+Nothing in this license changes the rights granted by their respective owners.
+
+5) DISCLAIMER
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE PROJECT OR THE USE OR OTHER DEALINGS IN THE PROJECT.
+
+6) EXCEPTIONS REQUIRED BY LAW
+
+Nothing in this license limits any rights or exceptions under applicable law
+that cannot be waived or restricted by contract.
+
+END OF TERMS

@@ -24,3 +24,9 @@ eclipse
 run
 runs
 /.gradle-user/caches/9.4.1/transforms/4b707a966fd4e2d7b217fc9d77ea40ca/transformed/.gradle-agent-instrumented.marker
+
+# VS Code
+/.vscode/launch.json
+
+# NeoForge
+/neoforge/.eclipse/configurations/

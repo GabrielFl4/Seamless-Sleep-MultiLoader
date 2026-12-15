@@ -1,9 +1,9 @@
 package net.aqualoco.sec.mixin;
 
 import net.aqualoco.sec.Constants;
-import net.aqualoco.sec.SeamlessSleepCommon;
 import net.aqualoco.sec.config.SeamlessSleepServerConfigManager;
 import net.aqualoco.sec.network.SleepAnimationNetworking;
+import net.aqualoco.sec.sleep.SleepAnimationAccess;
 import net.aqualoco.sec.sleep.SleepAnimationState;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -30,10 +30,13 @@ import java.util.function.BooleanSupplier;
 
 // Swaps instant overworld sleep skip for a timed transition.
 @Mixin(ServerLevel.class)
-public abstract class ServerWorldSleepAnimationMixin {
+public abstract class ServerWorldSleepAnimationMixin implements SleepAnimationAccess {
 
     @Unique
     private static final long seamlesssleep$OVERWORLD_CLOCK_PERIOD = 24000L;
+
+    @Unique
+    private final SleepAnimationState seamlesssleep$sleepAnimation = new SleepAnimationState();
 
     @Unique
     private boolean seamlesssleep$sleepAnimationWakePlayers;
@@ -43,6 +46,11 @@ public abstract class ServerWorldSleepAnimationMixin {
 
     @Invoker("wakeUpAllPlayers")
     abstract void seamlesssleep$invokeWakeSleepingPlayers();
+
+    @Override
+    public boolean seamlesssleep$isSleepAnimationActive() {
+        return this.seamlesssleep$sleepAnimation.isActive();
+    }
 
     @Redirect(
             method = "tick(Ljava/util/function/BooleanSupplier;)V",
@@ -112,7 +120,7 @@ public abstract class ServerWorldSleepAnimationMixin {
             return this.seamlesssleep$invokeForgeOnSleepFinished(world, targetTime, currentTime);
         }
 
-        if (SeamlessSleepCommon.OVERWORLD_SLEEP_ANIMATION.isActive()
+        if (this.seamlesssleep$sleepAnimation.isActive()
                 || this.seamlesssleep$hasPendingSleepAnimationSession()) {
             return currentTime;
         }
@@ -143,7 +151,7 @@ public abstract class ServerWorldSleepAnimationMixin {
                                                          ServerClockManager clockManager,
                                                          Holder<WorldClock> clock,
                                                          long targetTime) {
-        SleepAnimationState state = SeamlessSleepCommon.OVERWORLD_SLEEP_ANIMATION;
+        SleepAnimationState state = this.seamlesssleep$sleepAnimation;
         if (!world.dimension().equals(Level.OVERWORLD)) {
             return false;
         }
@@ -260,7 +268,7 @@ public abstract class ServerWorldSleepAnimationMixin {
             return;
         }
 
-        SleepAnimationState state = SeamlessSleepCommon.OVERWORLD_SLEEP_ANIMATION;
+        SleepAnimationState state = this.seamlesssleep$sleepAnimation;
         if (!state.isActive()) {
             if (this.seamlesssleep$hasPendingSleepAnimationSession()) {
                 this.seamlesssleep$abortSleepAnimation(self, state, "state_inactive_before_server_tick", false);
@@ -351,10 +359,6 @@ public abstract class ServerWorldSleepAnimationMixin {
     @Unique
     private boolean seamlesssleep$hasEnoughSleeping(ServerLevel world) {
         int percentage = world.getGameRules().get(GameRules.PLAYERS_SLEEPING_PERCENTAGE);
-        if (percentage <= 0) {
-            return false;
-        }
-
         int total = 0;
         int sleeping = 0;
         for (ServerPlayer player : world.players()) {
