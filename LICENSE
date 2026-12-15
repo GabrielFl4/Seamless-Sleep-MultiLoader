@@ -1,121 +1,96 @@
-Creative Commons Legal Code
+SEAMLESS SLEEP
+ALL RIGHTS RESERVED LICENSE
+Version 1.1
 
-CC0 1.0 Universal
+Copyright (c) 2026 AquaLoco.
+All rights reserved.
 
-    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
-    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
-    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
-    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
-    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
-    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
-    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
-    HEREUNDER.
+This license covers the version of Seamless Sleep distributed with it, including
+its source code, binaries, artwork, textures, models, audio, branding, and
+documentation (the "Project"). The respective rights holders reserve all rights
+not expressly granted.
 
-Statement of Purpose
+1) PERMITTED USE
 
-The laws of most jurisdictions throughout the world automatically confer
-exclusive Copyright and Related Rights (defined below) upon the creator
-and subsequent owner(s) (each and all, an "owner") of an original work of
-authorship and/or a database (each, a "Work").
+  a) You may download, install, and run the unmodified mod for personal use,
+     including singleplayer. You may also run it on any public or private server.
+     You may change the mod's settings through its menus and configuration files.
 
-Certain owners wish to permanently relinquish those rights to a Work for
-the purpose of contributing to a commons of creative, cultural and
-scientific works ("Commons") that the public can reliably and without fear
-of later claims of infringement build upon, modify, incorporate in other
-works, reuse and redistribute as freely as possible in any form whatsoever
-and for any purposes, including without limitation commercial purposes.
-These owners may contribute to the Commons to promote the ideal of a free
-culture and the further production of creative, cultural and scientific
-works, or to gain reputation or greater distribution for their Work in
-part through the use and efforts of others.
+  b) You may include the unmodified mod in public or private modpacks by linking
+     to either official project page or by having the launcher download the
+     official file from Modrinth or CurseForge. This includes download references
+     in a Modrinth .mrpack and project and file IDs in a CurseForge manifest.json.
+     Do not bundle the JAR in a pack you distribute or host a separate copy.
 
-For these and/or other purposes and motivations, and without any
-expectation of additional consideration or compensation, the person
-associating CC0 with a Work (the "Affirmer"), to the extent that he or she
-is an owner of Copyright and Related Rights in the Work, voluntarily
-elects to apply CC0 to the Work and publicly distribute the Work under its
-terms, with knowledge of his or her Copyright and Related Rights in the
-Work and the meaning and intended legal effect of CC0 on those rights.
+     https://modrinth.com/mod/seamless-sleep
+     https://www.curseforge.com/minecraft/mc-mods/seamless-sleep
 
-1. Copyright and Related Rights. A Work made available under CC0 may be
-protected by copyright and related or neighboring rights ("Copyright and
-Related Rights"). Copyright and Related Rights include, but are not
-limited to, the following:
+  c) This license does not limit rights granted under GitHub's Terms of Service,
+     including the right to view and fork a public repository on GitHub.
+     Creating a fork grants no additional permission to modify the Project,
+     publish changes, or distribute builds.
 
-  i. the right to reproduce, adapt, distribute, perform, display,
-     communicate, and translate a Work;
- ii. moral rights retained by the original author(s) and/or performer(s);
-iii. publicity and privacy rights pertaining to a person's image or
-     likeness depicted in a Work;
- iv. rights protecting against unfair competition in regards to a Work,
-     subject to the limitations in paragraph 4(a), below;
-  v. rights protecting the extraction, dissemination, use and reuse of data
-     in a Work;
- vi. database rights (such as those arising under Directive 96/9/EC of the
-     European Parliament and of the Council of 11 March 1996 on the legal
-     protection of databases, and under any national implementation
-     thereof, including any amended or successor version of such
-     directive); and
-vii. other similar, equivalent or corresponding rights throughout the
-     world based on applicable law or treaty, and any national
-     implementations thereof.
+2) RESTRICTIONS
 
-2. Waiver. To the greatest extent permitted by, but not in contravention
-of, applicable law, Affirmer hereby overtly, fully, permanently,
-irrevocably and unconditionally waives, abandons, and surrenders all of
-Affirmer's Copyright and Related Rights and associated claims and causes
-of action, whether now known or unknown (including existing as well as
-future claims and causes of action), in the Work (i) in all territories
-worldwide, (ii) for the maximum duration provided by applicable law or
-treaty (including future time extensions), (iii) in any current or future
-medium and for any number of copies, and (iv) for any purpose whatsoever,
-including without limitation commercial, advertising or promotional
-purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
-member of the public at large and to the detriment of Affirmer's heirs and
-successors, fully intending that such Waiver shall not be subject to
-revocation, rescission, cancellation, termination, or any other legal or
-equitable action to disrupt the quiet enjoyment of the Work by the public
-as contemplated by Affirmer's express Statement of Purpose.
+Except as permitted by Sections 1, 4, and 6, you need prior written permission
+from the relevant rights holders for any of the following.
 
-3. Public License Fallback. Should any part of the Waiver for any reason
-be judged legally invalid or ineffective under applicable law, then the
-Waiver shall be preserved to the maximum extent permitted taking into
-account Affirmer's express Statement of Purpose. In addition, to the
-extent the Waiver is so judged Affirmer hereby grants to each affected
-person a royalty-free, non transferable, non sublicensable, non exclusive,
-irrevocable and unconditional license to exercise Affirmer's Copyright and
-Related Rights in the Work (i) in all territories worldwide, (ii) for the
-maximum duration provided by applicable law or treaty (including future
-time extensions), (iii) in any current or future medium and for any number
-of copies, and (iv) for any purpose whatsoever, including without
-limitation commercial, advertising or promotional purposes (the
-"License"). The License shall be deemed effective as of the date CC0 was
-applied by Affirmer to the Work. Should any part of the License for any
-reason be judged legally invalid or ineffective under applicable law, such
-partial invalidity or ineffectiveness shall not invalidate the remainder
-of the License, and in such case Affirmer hereby affirms that he or she
-will not (i) exercise any of his or her remaining Copyright and Related
-Rights in the Work or (ii) assert any associated claims and causes of
-action with respect to the Work, in either case contrary to Affirmer's
-express Statement of Purpose.
+  a) Copying, redistributing, reuploading, mirroring, or repackaging any part of
+     the Project, including offering the JAR for direct download.
 
-4. Limitations and Disclaimers.
+  b) Creating, publishing, or distributing modified versions, ports, backports,
+     patches, unofficial builds, or other derivative works. This includes
+     publishing changes in a GitHub fork.
 
- a. No trademark or patent rights held by Affirmer are waived, abandoned,
-    surrendered, licensed or otherwise affected by this document.
- b. Affirmer offers the Work as-is and makes no representations or
-    warranties of any kind concerning the Work, express, implied,
-    statutory or otherwise, including without limitation warranties of
-    title, merchantability, fitness for a particular purpose, non
-    infringement, or the absence of latent or other defects, accuracy, or
-    the present or absence of errors, whether or not discoverable, all to
-    the greatest extent permissible under applicable law.
- c. Affirmer disclaims responsibility for clearing rights of other persons
-    that may apply to the Work or any use thereof, including without
-    limitation any person's Copyright and Related Rights in the Work.
-    Further, Affirmer disclaims responsibility for obtaining any necessary
-    consents, permissions or other rights required for any use of the
-    Work.
- d. Affirmer understands and acknowledges that Creative Commons is not a
-    party to this document and has no duty or obligation with respect to
-    this CC0 or use of the Work.
+  c) Using Project materials as input to an artificial intelligence (AI) tool
+     or agent to copy, recreate, rewrite, modify, or port the Project, in whole
+     or in part, or using those materials to train or fine-tune an AI model.
+
+  d) Extracting or reusing the Project's source code, artwork, textures, models,
+     audio, branding, or other assets in another project.
+
+  e) Claiming authorship of someone else's work or removing or altering copyright
+     notices, credits, or other ownership markings.
+
+  f) Using the Project's name, logo, or branding to promote another product or
+     imply endorsement or affiliation. You may truthfully identify the Project.
+
+These restrictions apply to both manual and automated work, including private
+modifications and AI-generated changes, even if you never publish the result.
+
+3) CONTRIBUTIONS
+
+You may report bugs and suggest features without asking for permission.
+Get written permission from AquaLoco before preparing or submitting a patch
+or pull request that changes the Project. Permission to contribute does not
+authorize a separate release.
+
+If you submit an authorized contribution, you grant AquaLoco a perpetual,
+worldwide, non-exclusive, royalty-free, irrevocable license to use, modify,
+relicense, and distribute your contribution as part of the Project without
+further permission, compensation, or attribution beyond what the law requires.
+
+4) ARTWORK AND THIRD-PARTY MATERIALS
+
+Zick407 created the artwork and pixel art for Seamless Sleep. This license
+does not transfer ownership of the artwork or grant permission to reuse it
+outside the Project.
+
+Third-party materials remain subject to their own licenses and terms.
+Nothing in this license changes the rights granted by their respective owners.
+
+5) DISCLAIMER
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE PROJECT OR THE USE OR OTHER DEALINGS IN THE PROJECT.
+
+6) EXCEPTIONS REQUIRED BY LAW
+
+Nothing in this license limits any rights or exceptions under applicable law
+that cannot be waived or restricted by contract.
+
+END OF TERMS
