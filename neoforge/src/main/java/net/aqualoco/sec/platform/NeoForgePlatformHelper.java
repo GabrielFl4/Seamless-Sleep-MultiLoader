@@ -18,7 +18,10 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public boolean isModLoaded(String modId) {
 
-        return ModList.get().isLoaded(modId);
+        ModList mods = ModList.get();
+        return mods != null
+                ? mods.isLoaded(modId)
+                : FMLLoader.getCurrent().getLoadingModList().getModFileById(modId) != null;
     }
 
     @Override

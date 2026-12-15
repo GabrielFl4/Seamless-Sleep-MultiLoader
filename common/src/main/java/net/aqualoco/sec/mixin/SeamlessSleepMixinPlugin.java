@@ -12,13 +12,20 @@ import java.util.Set;
 public final class SeamlessSleepMixinPlugin implements IMixinConfigPlugin {
 
     private static final String BETTER_CLOUDS_MOD_ID = "betterclouds";
-    private static final String BETTER_CLOUDS_MIXIN = "net.aqualoco.sec.mixin.client.compat.BetterCloudsRendererSleepAccelerationMixin";
+    private static final String BETTER_CLOUDS_LEGACY_MIXIN = "net.aqualoco.sec.mixin.client.compat.BetterCloudsLegacyRendererSleepAccelerationMixin";
+    private static final Set<String> BETTER_CLOUDS_MIXINS = Set.of(
+            "net.aqualoco.sec.mixin.client.compat.BetterCloudsRendererSleepAccelerationMixin",
+            "net.aqualoco.sec.mixin.client.compat.BetterCloudsGeneratorSleepAccelerationMixin"
+    );
 
     private boolean betterCloudsAvailable;
+    private boolean betterCloudsHasTimeSource;
 
     @Override
     public void onLoad(String mixinPackage) {
         betterCloudsAvailable = isBetterCloudsPresent();
+        betterCloudsHasTimeSource = betterCloudsAvailable && getClass().getClassLoader()
+                .getResource("com/qendolin/betterclouds/config/Config$TimeSource.class") != null;
     }
 
     @Override
@@ -28,8 +35,11 @@ public final class SeamlessSleepMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (BETTER_CLOUDS_MIXIN.equals(mixinClassName)) {
-            return betterCloudsAvailable;
+        if (BETTER_CLOUDS_LEGACY_MIXIN.equals(mixinClassName)) {
+            return betterCloudsAvailable && !betterCloudsHasTimeSource;
+        }
+        if (BETTER_CLOUDS_MIXINS.contains(mixinClassName)) {
+            return betterCloudsHasTimeSource;
         }
         return true;
     }
