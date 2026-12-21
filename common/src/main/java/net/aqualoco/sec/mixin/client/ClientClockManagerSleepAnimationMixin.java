@@ -15,12 +15,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // Makes client timeline/environment clock reads follow the sleep interpolation while active.
-@Mixin(ClientClockManager.class)
+@Mixin(ClientClockManager.ClientClockInstance.class)
 public abstract class ClientClockManagerSleepAnimationMixin {
 
-    @Inject(method = "getTotalTicks(Lnet/minecraft/core/Holder;)J", at = @At("HEAD"), cancellable = true)
-    private void seamlesssleep$overrideOverworldClockTicks(Holder<WorldClock> definition, CallbackInfoReturnable<Long> cir) {
-        if (!definition.is(WorldClocks.OVERWORLD)) {
+    @Inject(method = "totalTicks()J", at = @At("HEAD"), cancellable = true)
+    private void seamlesssleep$overrideOverworldClockTicks(CallbackInfoReturnable<Long> cir) {
+        ClientSleepAnimationState state = SeamlessSleepClientState.SLEEP_ANIMATION;
+        if (!state.isActiveForWorld(Level.OVERWORLD.identifier())) {
             return;
         }
 
@@ -30,11 +31,9 @@ public abstract class ClientClockManagerSleepAnimationMixin {
             return;
         }
 
-        ClientSleepAnimationState state = SeamlessSleepClientState.SLEEP_ANIMATION;
-        if (!state.isActiveForWorld(world.dimension().identifier())) {
-            return;
+        Holder<WorldClock> clock = world.registryAccess().get(WorldClocks.OVERWORLD).orElse(null);
+        if (clock != null && world.clockManager().getInstance(clock) == (Object) this) {
+            cir.setReturnValue(state.getInterpolatedTime());
         }
-
-        cir.setReturnValue(state.getInterpolatedTime());
     }
 }

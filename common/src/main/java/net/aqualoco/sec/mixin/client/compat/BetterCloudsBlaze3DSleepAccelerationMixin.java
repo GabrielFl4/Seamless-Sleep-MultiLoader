@@ -12,11 +12,10 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class BetterCloudsBlaze3DSleepAccelerationMixin {
 
     @ModifyVariable(
-            method = "render(JFLorg/joml/Vector3d;Lorg/joml/Vector3d;Lnet/minecraft/client/renderer/culling/Frustum;)V",
+            method = "prepare(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;JJFLorg/joml/Vector3d;Lnet/minecraft/client/renderer/culling/Frustum;Lnet/minecraft/client/renderer/fog/FogData;)Lcom/qendolin/betterclouds/rendering/PrepareResult;",
             at = @At("STORE"),
-            name = "cloudTimeSeconds",
-            remap = false,
-            require = 0
+            index = 16,
+            remap = false
     )
     private float seamlesssleep$adjustBetterCloudsWindTime(float originalTimeSeconds) {
         if (!((Object) this instanceof BetterCloudsSleepTimeAccess access)) {

@@ -7,6 +7,7 @@ import net.neoforged.fml.loading.FMLPaths;
 
 import java.nio.file.Path;
 
+// Mixins ask about other mods before NeoForge builds ModList.
 public class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
@@ -18,7 +19,11 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public boolean isModLoaded(String modId) {
 
-        return ModList.get().isLoaded(modId);
+        ModList mods = ModList.get();
+        if (mods == null) {
+            return FMLLoader.getCurrent().getLoadingModList().getModFileById(modId) != null;
+        }
+        return mods.isLoaded(modId);
     }
 
     @Override

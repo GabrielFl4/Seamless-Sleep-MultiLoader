@@ -1,6 +1,6 @@
 package net.aqualoco.sec.client;
 
-// Shares the sampled cloud phase with both Better Clouds renderers.
+// Keeps the wind on the same clock as the cloud generator.
 public interface BetterCloudsSleepTimeAccess {
 
     float seamlesssleep$getCloudPhaseOffset();

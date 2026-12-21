@@ -1,8 +1,8 @@
 package net.aqualoco.sec.client;
 
+import com.mojang.blaze3d.Blaze3D;
 import net.aqualoco.sec.platform.Services;
 import net.minecraft.ChatFormatting;
-import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -12,6 +12,7 @@ import net.minecraftforge.fml.ModContainer;
 
 import java.util.function.Supplier;
 
+// Forge opens the config folder from the mod list.
 public final class ForgeConfigScreens {
 
     private ForgeConfigScreens() {
@@ -28,6 +29,7 @@ public final class ForgeConfigScreens {
         return new FileOnlyConfigScreen(parent);
     }
 
+    // Keep the mod list around so Back takes us right where we left off.
     private static final class FileOnlyConfigScreen extends Screen {
         private final Screen parent;
 
@@ -51,7 +53,7 @@ public final class ForgeConfigScreens {
 
             this.addRenderableWidget(Button.builder(
                             Component.translatable("screen.seamlesssleep.forge_config.open_folder"),
-                            button -> Util.getPlatform().openFile(Services.PLATFORM.getConfigDir().toFile()))
+                            button -> Blaze3D.openPath(Services.PLATFORM.getConfigDir()))
                     .bounds(this.width / 2 - 102, this.height / 2 + 10, 100, 20)
                     .build());
 

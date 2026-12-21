@@ -21,11 +21,11 @@ public abstract class CloudRendererSleepAccelerationMixin {
     private static boolean seamlesssleep$loggedHookOnce;
 
     @ModifyVariable(
-            method = "render(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V",
+            method = "prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V",
             at = @At("STORE"),
             index = 15
     )
-    // 26.1 bytecode: local slot 15 is the cloudOffset/phase accumulator before cloudX is derived.
+    // Slot 15 holds cloudOffset just before cloudX is calculated.
     private float seamlesssleep$injectExtraPhaseIntoF2(float vanillaPhase) {
         Minecraft client = Minecraft.getInstance();
         ClientLevel level = client.level;
@@ -33,7 +33,7 @@ public abstract class CloudRendererSleepAccelerationMixin {
 
         if (!seamlesssleep$loggedHookOnce) {
             seamlesssleep$loggedHookOnce = true;
-            Constants.debug("Cloud acceleration hook active: CloudRenderer.render -> cloudOffset STORE (local index 15).");
+            Constants.debug("Cloud acceleration hook active: CloudRenderer.prepare -> cloudOffset STORE (local index 15).");
         }
 
         var sample = seamlesssleep$cloudController.sample(vanillaPhase, level, now);

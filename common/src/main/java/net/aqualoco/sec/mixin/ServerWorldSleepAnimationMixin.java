@@ -33,9 +33,6 @@ import java.util.function.BooleanSupplier;
 public abstract class ServerWorldSleepAnimationMixin implements SleepAnimationAccess {
 
     @Unique
-    private static final long seamlesssleep$OVERWORLD_CLOCK_PERIOD = 24000L;
-
-    @Unique
     private final SleepAnimationState seamlesssleep$sleepAnimation = new SleepAnimationState();
 
     @Unique
@@ -56,19 +53,19 @@ public abstract class ServerWorldSleepAnimationMixin implements SleepAnimationAc
             method = "tick(Ljava/util/function/BooleanSupplier;)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/clock/ServerClockManager;moveToTimeMarker(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Z"
+                    target = "Lnet/minecraft/world/clock/ServerClockManager;moveToTimeMarker(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/clock/ServerClockManager$MoveResult;"
             ),
             require = 0
     )
-    private boolean seamlesssleep$redirectMoveToTimeMarker(ServerClockManager clockManager,
-                                                           Holder<WorldClock> clock,
-                                                           ResourceKey<ClockTimeMarker> markerId) {
+    private ServerClockManager.MoveResult seamlesssleep$redirectMoveToTimeMarker(ServerClockManager clockManager,
+                                                                                 Holder<WorldClock> clock,
+                                                                                 ResourceKey<ClockTimeMarker> markerId) {
         ServerLevel world = (ServerLevel) (Object) this;
 
         if (!this.seamlesssleep$tryStartSleepAnimation(world, clockManager, clock, markerId)) {
             return clockManager.moveToTimeMarker(clock, markerId);
         }
-        return true;
+        return ServerClockManager.MoveResult.MOVED;
     }
 
     @Redirect(
@@ -100,9 +97,18 @@ public abstract class ServerWorldSleepAnimationMixin implements SleepAnimationAc
             return false;
         }
 
-        long currentTime = clockManager.getTotalTicks(clock);
-        long newTime = seamlesssleep$resolveWakeUpTargetTime(currentTime);
-        return this.seamlesssleep$tryStartSleepAnimation(world, clockManager, clock, newTime);
+        if (this.seamlesssleep$sleepAnimation.isActive()) {
+            return true;
+        }
+
+        ServerClockManager.ServerClockInstance instance = clockManager.getInstance(clock);
+        ClockTimeMarker marker = ((ServerClockInstanceAccessor) instance).seamlesssleep$getTimeMarkers().get(markerId);
+        if (marker == null || marker.occursAt(instance.totalTicks())) {
+            return false;
+        }
+
+        long targetTime = marker.resolveTimeToMoveTo(instance.totalTicks());
+        return this.seamlesssleep$tryStartSleepAnimation(world, clockManager, clock, targetTime);
     }
 
     @Redirect(
@@ -125,6 +131,11 @@ public abstract class ServerWorldSleepAnimationMixin implements SleepAnimationAc
             return currentTime;
         }
 
+        // Forge asks for the next morning even when we're already there.
+        Holder<WorldClock> clock = world.dimensionType().defaultClock().orElseThrow();
+        if (world.clockManager().isAtTimeMarker(clock, ClockTimeMarkers.WAKE_UP_FROM_SLEEP)) {
+            targetTime = currentTime;
+        }
         return this.seamlesssleep$invokeForgeOnSleepFinished(world, targetTime, currentTime);
     }
 
@@ -159,7 +170,7 @@ public abstract class ServerWorldSleepAnimationMixin implements SleepAnimationAc
             return true;
         }
 
-        long currentTime = clockManager.getTotalTicks(clock);
+        long currentTime = clockManager.getInstance(clock).totalTicks();
         if (targetTime <= currentTime) {
             return false;
         }
@@ -378,14 +389,5 @@ public abstract class ServerWorldSleepAnimationMixin implements SleepAnimationAc
         // Match 26.1 SleepStatus.sleepersNeeded(): at least one player, then ceil(active * pct / 100).
         int required = Math.max(1, Mth.ceil(total * percentage / 100.0F));
         return sleeping >= required;
-    }
-
-    @Unique
-    private static long seamlesssleep$resolveWakeUpTargetTime(long currentTime) {
-        long currentCycleTicks = Math.floorMod(currentTime, seamlesssleep$OVERWORLD_CLOCK_PERIOD);
-        long delta = currentCycleTicks == 0L
-                ? seamlesssleep$OVERWORLD_CLOCK_PERIOD
-                : seamlesssleep$OVERWORLD_CLOCK_PERIOD - currentCycleTicks;
-        return currentTime + delta;
     }
 }

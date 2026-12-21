@@ -16,8 +16,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(GameRenderer.class)
 public abstract class GameRendererSleepAnimationMixin {
 
-    @Inject(method = "renderLevel(Lnet/minecraft/client/DeltaTracker;)V", at = @At("HEAD"))
-    private void seamlesssleep$renderSleepAnimation(DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(
+            method = "extract(Lnet/minecraft/client/DeltaTracker;Z)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/LightmapRenderStateExtractor;extract(Lnet/minecraft/client/renderer/state/LightmapRenderState;F)V"
+            )
+    )
+    private void seamlesssleep$renderSleepAnimation(DeltaTracker deltaTracker, boolean advanceGameTime, CallbackInfo ci) {
         Minecraft client = Minecraft.getInstance();
         ClientLevel world = client.level;
         if (world == null) {

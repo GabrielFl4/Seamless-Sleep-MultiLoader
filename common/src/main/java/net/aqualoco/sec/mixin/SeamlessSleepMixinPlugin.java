@@ -14,7 +14,8 @@ public final class SeamlessSleepMixinPlugin implements IMixinConfigPlugin {
     private static final String BETTER_CLOUDS_MOD_ID = "betterclouds";
     private static final Set<String> BETTER_CLOUDS_MIXINS = Set.of(
             "net.aqualoco.sec.mixin.client.compat.BetterCloudsRendererSleepAccelerationMixin",
-            "net.aqualoco.sec.mixin.client.compat.BetterCloudsOpenGLSleepAccelerationMixin",
+            "net.aqualoco.sec.mixin.client.compat.BetterCloudsClockMixin",
+            "net.aqualoco.sec.mixin.client.compat.BetterCloudsGeneratorSleepAccelerationMixin",
             "net.aqualoco.sec.mixin.client.compat.BetterCloudsBlaze3DSleepAccelerationMixin"
     );
 
@@ -22,7 +23,7 @@ public final class SeamlessSleepMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void onLoad(String mixinPackage) {
-        betterCloudsAvailable = isBetterCloudsPresent();
+        betterCloudsAvailable = Services.PLATFORM.isModLoaded(BETTER_CLOUDS_MOD_ID);
     }
 
     @Override
@@ -53,13 +54,5 @@ public final class SeamlessSleepMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
-    }
-
-    private boolean isBetterCloudsPresent() {
-        try {
-            return Services.PLATFORM.isModLoaded(BETTER_CLOUDS_MOD_ID);
-        } catch (Throwable ignored) {
-            return false;
-        }
     }
 }

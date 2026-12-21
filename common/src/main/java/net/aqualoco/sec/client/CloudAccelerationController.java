@@ -18,7 +18,7 @@ public final class CloudAccelerationController {
     private static final float BOOST_MAX_MULTIPLIER = 2.6F;
     private static final float SMOOTHING_PER_TICK = 6.0F;
     private static final float MAX_DELTA_TICKS = 4.0F;
-    private static final float PHASE_WRAP_TICKS = 102400.0F;
+    private static final int PHASE_WRAP_TICKS = 102400;
 
     private final String backendName;
 
@@ -29,6 +29,7 @@ public final class CloudAccelerationController {
     private long lastResetLogMillis = -1L;
     private long lastReplayFallbackLogMillis = -1L;
 
+    private long wrappedTicks;
     private float extraTicks = 0.0F;
     private float smoothedExtraSpeedTicks = 0.0F;
     private float lastTargetExtraSpeed = 0.0F;
@@ -51,7 +52,7 @@ public final class CloudAccelerationController {
         float adjustedValue = baseValue + extra;
         int wholeTicks = Mth.floor(adjustedValue);
         float partialTick = adjustedValue - wholeTicks;
-        return new CloudTimeSample(extra, adjustedValue, wholeTicks, partialTick);
+        return new CloudTimeSample(extra, adjustedValue, wrappedTicks + wholeTicks, partialTick);
     }
 
     public void logApplied(long now, float baseValue, float adjustedValue) {
@@ -85,6 +86,8 @@ public final class CloudAccelerationController {
         extraTicks += smoothedExtraSpeedTicks * deltaTicks;
 
         if (extraTicks >= PHASE_WRAP_TICKS || extraTicks <= -PHASE_WRAP_TICKS) {
+            // The vanilla texture repeats here. Better Clouds keeps moving along its path.
+            wrappedTicks += (long) (extraTicks / PHASE_WRAP_TICKS) * PHASE_WRAP_TICKS;
             extraTicks %= PHASE_WRAP_TICKS;
         }
 
@@ -191,6 +194,7 @@ public final class CloudAccelerationController {
         lastLevel = level;
         lastUpdateMillis = now;
         lastReplayTimelineMillis = -1L;
+        wrappedTicks = 0L;
         extraTicks = 0.0F;
         smoothedExtraSpeedTicks = 0.0F;
         lastTargetExtraSpeed = 0.0F;
@@ -250,6 +254,7 @@ public final class CloudAccelerationController {
         );
     }
 
-    public record CloudTimeSample(float extraTicks, float adjustedValue, int wholeTicks, float partialTick) {
+    // Vanilla uses adjustedValue. Better Clouds needs the full tick count and the fraction.
+    public record CloudTimeSample(float extraTicks, float adjustedValue, long wholeTicks, float partialTick) {
     }
 }
