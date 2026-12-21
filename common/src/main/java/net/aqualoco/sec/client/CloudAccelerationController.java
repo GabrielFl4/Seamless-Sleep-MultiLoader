@@ -81,7 +81,7 @@ public final class CloudAccelerationController {
         }
 
         float targetExtraSpeed = computeTargetExtraSpeed();
-        float smoothing = Mth.clamp(deltaTicks * SMOOTHING_PER_TICK, 0.0F, 1.0F);
+        float smoothing = Math.clamp(deltaTicks * SMOOTHING_PER_TICK, 0.0F, 1.0F);
         smoothedExtraSpeedTicks += (targetExtraSpeed - smoothedExtraSpeedTicks) * smoothing;
         extraTicks += smoothedExtraSpeedTicks * deltaTicks;
 
@@ -112,13 +112,13 @@ public final class CloudAccelerationController {
         float boostMultiplier = 1.0F;
         if (dayTimeSpeedPerTick > BOOST_REFERENCE_DAY_SPEED) {
             float ratio = (float) (dayTimeSpeedPerTick / BOOST_REFERENCE_DAY_SPEED);
-            boostMultiplier = Mth.clamp(
+            boostMultiplier = Math.clamp(
                     (float) Math.pow(ratio, BOOST_EXPONENT),
                     1.0F,
                     BOOST_MAX_MULTIPLIER
             );
         }
-        float target = Mth.clamp(
+        float target = Math.clamp(
                 baseTarget * boostMultiplier,
                 0.0F,
                 MAX_EXTRA_PHASE_SPEED_TICKS
@@ -164,7 +164,7 @@ public final class CloudAccelerationController {
                     return 0.0F;
                 }
 
-                return Mth.clamp(replayDeltaMillis / 50.0F, 0.0F, MAX_DELTA_TICKS);
+                return Math.clamp(replayDeltaMillis / 50.0F, 0.0F, MAX_DELTA_TICKS);
             }
 
             if (now - lastReplayFallbackLogMillis >= 5000L) {
@@ -182,7 +182,7 @@ public final class CloudAccelerationController {
             return 0.0F;
         }
 
-        float deltaTicks = Mth.clamp((now - lastUpdateMillis) / 50.0F, 0.0F, MAX_DELTA_TICKS);
+        float deltaTicks = Math.clamp((now - lastUpdateMillis) / 50.0F, 0.0F, MAX_DELTA_TICKS);
         lastUpdateMillis = now;
         if (deltaTicks <= 0.0F) {
             lastZeroReason = "zero_delta_ticks";

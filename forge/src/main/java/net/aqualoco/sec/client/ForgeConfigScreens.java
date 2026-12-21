@@ -65,8 +65,8 @@ public final class ForgeConfigScreens {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-            super.extractRenderState(context, mouseX, mouseY, delta);
+        public void extractRenderState(GuiGraphicsExtractor context) {
+            super.extractRenderState(context);
             int x = this.width / 2;
             int y = this.height / 2 - 20;
             Component notice = Component.translatable("screen.seamlesssleep.forge_config.notice").withStyle(ChatFormatting.YELLOW);

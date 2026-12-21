@@ -11,6 +11,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
+// Opens the YACL screen from Mod Menu when YACL is installed.
 @Environment(EnvType.CLIENT)
 public final class ModMenuIntegration implements ModMenuApi {
 
@@ -24,6 +25,7 @@ public final class ModMenuIntegration implements ModMenuApi {
         };
     }
 
+    // Mod Menu can still tell us what's missing without loading a single YACL class.
     private static final class MissingYaclScreen extends Screen {
         private final Screen parent;
 
@@ -52,8 +54,8 @@ public final class ModMenuIntegration implements ModMenuApi {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-            super.extractRenderState(context, mouseX, mouseY, delta);
+        public void extractRenderState(GuiGraphicsExtractor context) {
+            super.extractRenderState(context);
             int x = this.width / 2;
             int y = this.height / 2 - 20;
             Component notice = Component.translatable("screen.seamlesssleep.missing_yacl.notice").withStyle(ChatFormatting.RED);

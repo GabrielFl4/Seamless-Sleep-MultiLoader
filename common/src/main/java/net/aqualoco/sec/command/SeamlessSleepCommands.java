@@ -1,17 +1,17 @@
 package net.aqualoco.sec.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.aqualoco.sec.config.SeamlessSleepServerConfig;
 import net.aqualoco.sec.config.SeamlessSleepServerConfigManager;
 import net.aqualoco.sec.network.ServerConfigSync;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 
 import java.util.Locale;
 
@@ -24,28 +24,28 @@ public final class SeamlessSleepCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("sleep")
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                         .then(Commands.literal("reload")
                                 .executes(SeamlessSleepCommands::reload))
                         .then(Commands.literal("set")
                                 .then(Commands.literal("sleepClearsWeather")
                                         .executes(SeamlessSleepCommands::getSleepClearsWeather)
-                                        .then(Commands.argument("value", BoolArgumentType.bool())
+                                        .then(Commands.argument("value", BooleanArgument.bool())
                                                 .executes(ctx -> setSleepClearsWeather(
                                                         ctx,
-                                                        BoolArgumentType.getBool(ctx, "value")
+                                                        BooleanArgument.getBool(ctx, "value")
                                                 )))
-                                        .then(Commands.argument("chance", IntegerArgumentType.integer(0, 100))
+                                        .then(Commands.argument("chance", IntegerArgument.integer(0, 100))
                                                 .executes(ctx -> setSleepWeatherClearChancePercent(
                                                         ctx,
-                                                        IntegerArgumentType.getInteger(ctx, "chance")
+                                                        IntegerArgument.getInteger(ctx, "chance")
                                                 ))))
                                 .then(Commands.literal("sleepDurationMultiplier")
                                         .executes(SeamlessSleepCommands::getSleepDurationMultiplier)
-                                        .then(Commands.argument("value", DoubleArgumentType.doubleArg(0.25D, 8.0D))
+                                        .then(Commands.argument("value", DoubleArgument.doubleArg(0.25D, 8.0D))
                                                 .executes(ctx -> setSleepDurationMultiplier(
                                                         ctx,
-                                                        DoubleArgumentType.getDouble(ctx, "value")
+                                                        DoubleArgument.getDouble(ctx, "value")
                                                 )))))
         );
     }

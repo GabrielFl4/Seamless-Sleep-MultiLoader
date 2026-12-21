@@ -11,6 +11,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 import java.util.function.Supplier;
 
+// Registers the config screen in the NeoForge mod list.
 public final class NeoForgeConfigScreens {
 
     private NeoForgeConfigScreens() {
@@ -28,6 +29,7 @@ public final class NeoForgeConfigScreens {
         return NeoForgeYaclConfigScreen.create(parent);
     }
 
+    // Keep the Back button working even when YACL is missing.
     private static final class MissingYaclScreen extends Screen {
         private final Screen parent;
 
@@ -56,8 +58,8 @@ public final class NeoForgeConfigScreens {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-            super.extractRenderState(context, mouseX, mouseY, delta);
+        public void extractRenderState(GuiGraphicsExtractor context) {
+            super.extractRenderState(context);
             int x = this.width / 2;
             int y = this.height / 2 - 20;
             Component notice = Component.translatable("screen.seamlesssleep.missing_yacl.notice").withStyle(ChatFormatting.RED);
